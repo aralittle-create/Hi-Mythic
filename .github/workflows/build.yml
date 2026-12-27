@@ -25,11 +25,11 @@ jobs:
         with:
           gradle-version: '9.2.1'
 
-      - name: Build plugin
-        run: gradle clean build
+     - name: Build plugin
+  run: gradle -p "mythic weapons-4.3" clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: MythicWeapons-4.3
-          path: build/libs/*.jar
+          path: path: mythic weapons-4.3/build/libs/*.jar
