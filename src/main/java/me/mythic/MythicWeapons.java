@@ -32,7 +32,16 @@ import org.bukkit.util.Vector;
 import java.util.*;
 
 public class MythicWeapons extends JavaPlugin implements Listener {
+public static Component fancy(String type) {
+    String name = switch (type.toLowerCase()) {
+        case "axe" -> "Sculk Axe";
+        case "spear" -> "Magma Spear";
+        case "fang" -> "Shadow Fang";
+        default -> type.substring(0, 1).toUpperCase() + type.substring(1);
+    };
 
+    return Component.text(name, NamedTextColor.DARK_AQUA);
+}
     private static class Freeze {
         Location spot; long until; boolean stun; boolean ring; boolean gravity; boolean flight;
     }
