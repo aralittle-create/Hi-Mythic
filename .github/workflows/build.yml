@@ -3,8 +3,7 @@ name: Build MythicWeapons
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
 
 jobs:
@@ -15,8 +14,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Show files
+        run: |
+          pwd
+          ls -la
+          find . -name "build.gradle.kts"
+
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
@@ -27,11 +32,18 @@ jobs:
           gradle-version: '9.2.1'
 
       - name: Build plugin
-        working-directory: "./mythic weapons-4.3"
-        run: gradle clean build
+        run: |
+          GRADLE_FILE=$(find . -name "build.gradle.kts" -print -quit)
+          if [ -z "$GRADLE_FILE" ]; then
+            echo "Could not find build.gradle.kts"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$GRADLE_FILE")
+          gradle -p "$PROJECT_DIR" clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: MythicWeapons-4.3
-          path: "./mythic weapons-4.3/build/libs/*.jar"
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
