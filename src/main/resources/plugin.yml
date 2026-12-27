@@ -1,0 +1,16 @@
+name: MythicWeapons
+version: '4.3'
+main: me.mythic.MythicWeapons
+api-version: '26.1.2'
+commands:
+  sculkaxe:
+    description: Get the Sculk Axe
+    usage: /sculkaxe [kills]
+    permission: mythic.give
+  weapons:
+    description: Get a mythic weapon
+    usage: '/weapons <spear|fang|cataclysm|materials> [kills], /weapons reward <item> <player>, or /weapons altar <type> [player]'
+    permission: mythic.give
+permissions:
+  mythic.give:
+    default: op

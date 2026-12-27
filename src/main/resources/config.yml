@@ -1,0 +1,4 @@
+# false = only player kills unlock abilities
+count-mob-kills: false
+sonic-range: 15
+shield-stun-seconds: 5

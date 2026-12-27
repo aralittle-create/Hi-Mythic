@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:item/magma_spear_3d",
+ "textures": {
+  "1": "minecraft:item/magma/glow_charged",
+  "2": "minecraft:item/magma/fire_charged"
+ }
+}

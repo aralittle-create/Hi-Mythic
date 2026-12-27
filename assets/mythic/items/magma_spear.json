@@ -1,0 +1,1 @@
+{"model": {"type": "minecraft:condition", "property": "minecraft:using_item", "on_true": {"type": "minecraft:model", "model": "minecraft:item/magma_spear_3d_charged"}, "on_false": {"type": "minecraft:model", "model": "minecraft:item/magma_spear_3d"}}, "swap_animation_scale": 1.95}
