@@ -3,7 +3,8 @@ name: Build MythicWeapons
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -11,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java 25
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,11 +26,12 @@ jobs:
         with:
           gradle-version: '9.2.1'
 
-     - name: Build plugin
-  run: gradle -p "mythic weapons-4.3" clean build
+      - name: Build plugin
+        working-directory: "./mythic weapons-4.3"
+        run: gradle clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: MythicWeapons-4.3
-          path: path: mythic weapons-4.3/build/libs/*.jar
+          path: "./mythic weapons-4.3/build/libs/*.jar"
